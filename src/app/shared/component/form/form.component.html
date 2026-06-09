@@ -1,0 +1,162 @@
+<div class="card">
+  <div class="card-body">
+    <p class="alert alert-dark text-center">Employee Leave Application Form</p>
+    <form #empLeaveForm="ngForm" (ngSubmit)="onempLeaveForm()">
+      <div class="form-group">
+        <label for="empName">Employee Name*</label>
+        <input
+          ngModel
+          name="empName"
+          #empName="ngModel"
+          type="text"
+          required
+          minlength="5"
+          maxlength="20"
+          pattern="[a-zA-Z ]*"
+          class="form-control"
+        />
+        <strong
+          *ngIf="empName.touched && empName.hasError('required')"
+          class="text-danger"
+        >
+          Employee name is madatory..!
+        </strong>
+        <ng-container *ngIf="empName.dirty">
+          <strong *ngIf="empName.hasError('pattern')" class="text-danger"
+            >Enter valid name , don't use special characters and
+            numbers..!</strong
+          >
+          <strong *ngIf="empName.hasError('minlength')" class="text-danger"
+            >emp name should be minimum
+            {{ empName.errors?.["minlength"].requiredLength }} and actual length
+            is {{ empName.errors?.["minlength"].actualLength }}</strong
+          >
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="empId">Emp Id*</label>
+        <input
+          ngModel
+          name="empId"
+          #empId="ngModel"
+          type="text"
+          class="form-control"
+          required
+          minlength="4"
+          maxlength="4"
+          pattern="^[0-9]+$"
+        />
+
+        <strong
+          *ngIf="empId.touched && empId.hasError('required')"
+          class="text-danger"
+          >Emp id is madatory field..!</strong
+        >
+        <ng-container *ngIf="empId.dirty">
+          <strong *ngIf="empId.hasError('pattern')" class="text-danger">
+            Enter valid Emp id, dont use characters and special symbols
+          </strong>
+          <strong *ngIf="empId.hasError('minlength')" class="text-danger">
+            Emp id should have
+            {{ empId.errors?.["minlength"].requiredLength }} length and actual
+            length is {{ empId.errors?.["minlength"].actualLength }}.
+          </strong>
+        </ng-container>
+      </div>
+      <div class="form-group">
+        <label for="leaveType">Leave Type*</label>
+        <select
+          ngModel
+          name="leaveType"
+          #leaveType="ngModel"
+          id="leaveType"
+          required
+          class="form-control"
+        >
+          <option [value]="leave" *ngFor="let leave of LeaveTypeArr">
+            {{ leave }}
+          </option>
+        </select>
+        <strong
+          *ngIf="leaveType.touched && leaveType.hasError('required')"
+          class="text-danger"
+        >
+          Select leave type!!</strong
+        >
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="fromDate">From Date</label>
+            <input
+              type="date"
+              name="fromDate"
+              id="fromDate"
+              ngModel
+              #fromDate="ngModel"
+              class="form-control"
+              [min]="minDate"
+              required
+            />
+            <strong
+              *ngIf="fromDate.touched && fromDate.hasError('required')"
+              class="text-danger"
+            >
+              Selct from date..</strong
+            >
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="toDate">To Date</label>
+            <input
+              type="date"
+              name="toDate"
+              id="toDate"
+              ngModel
+              #toDate="ngModel"
+              class="form-control"
+              [min]="minDate"
+              required
+            />
+            <strong
+              *ngIf="toDate.touched && toDate.hasError('required')"
+              class="text-danger"
+            >
+              Selct To date..</strong
+            >
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reason">Reason*</label>
+        <textarea
+          ngModel
+          name="reason"
+          #reason="ngModel"
+          type="text"
+          class="form-control"
+          required
+          minlength="20"
+        ></textarea>
+
+        <strong
+          *ngIf="reason.touched && reason.hasError('required')"
+          class="text-danger"
+        >
+          Enter reason to take leave..!
+        </strong>
+        <strong
+          *ngIf="reason.dirty && reason.hasError('minlength')"
+          class="text-danger"
+        >
+          reason should have minumim
+          {{ reason.errors?.["minlength"].requiredLength }} and actual length is
+          {{ reason.errors?.["minlength"].actualLength }}.
+        </strong>
+      </div>
+      <button class="btn btn-block btn-dark" type="submit ">Apply</button>
+    </form>
+  </div>
+</div>
